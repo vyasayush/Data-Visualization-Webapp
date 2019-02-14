@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+{% block content %}
+        <div class="alert">Your response has been recorded.</div>
+        <form action="" method="POST" id="contactForm">
+          <p>
+            <label>Date</label>
+            <input type="date" name="date" id="date" >
+          </p>
+          <p>
+            <label>Name of Shop</label>
+            <input type="text" name="shop" id="shop" >
+          </p>
+          <p>
+            <label>Item Details</label>
+            <input type="text" name="items" id="items" >
+          </p>
+          <p>
+            <label>Quantity</label>
+            <input type="number" name="quantity" id="quantity" >
+          </p>
+          <p>
+            <label>Price of item. </label>
+            <input type="number" name="price" rows="1" id="price" ></>
+          </p>
+          <p>
+            <button type="submit">Submit</button>
+          </p>
+        </form>
+      </div>
+<script src="https://www.gstatic.com/firebasejs/5.8.2/firebase.js"></script>
+<script>
+  // Initialize Firebase
+  var config = {
+    apiKey: "AIzaSyC5qT_UsaPibav6VSgdrH35Me5oUWTLvg8",
+    authDomain: "udaipur-vibes-230910.firebaseapp.com",
+    databaseURL: "https://udaipur-vibes-230910.firebaseio.com",
+    projectId: "udaipur-vibes-230910",
+    storageBucket: "udaipur-vibes-230910.appspot.com",
+    messagingSenderId: "916809353418"
+  };
+  firebase.initializeApp(config);
+// Reference messages collection
+var messagesRef = firebase.database().ref('shop');
+// Listen for form submit
+document.getElementById('contactForm').addEventListener('submit', submitForm);
+// Submit form
+function submitForm(e){
+  e.preventDefault();
+  // Get values
+  var date = getInputVal('date');
+  var shop = getInputVal('shop');
+  var items = getInputVal('items');
+  var quantity = getInputVal('quantity');
+  var price = getInputVal('price');
+  // Save message
+  saveMessage(date, shop, items, quantity, price);
+  // Show alert
+  document.querySelector('.alert').style.display = 'block';
+  // Hide alert after 3 seconds
+  setTimeout(function(){
+    document.querySelector('.alert').style.display = 'none';
+  },3000);
+  // Clear form
+  document.getElementById('contactForm').reset();
+}
+// Function to get get form values
+function getInputVal(id){
+  return document.getElementById(id).value;
+}
+// Save message to firebase
+function saveMessage(date, shop, items, quantity, price){
+  var newMessageRef = messagesRef.push();
+  newMessageRef.set({
+    date: date,
+    shop: shop,
+    items: items,
+    Quantity: quantity,
+    price: price
+  });
+}
+</script>
+
+{% endblock content %}
