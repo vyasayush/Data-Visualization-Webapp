@@ -1,8 +1,4 @@
 Flask==0.11.1
 gunicorn == 19.6.0
-pandas>=0.24.0
-numpy>=1.15.4
-matplotlib>=3.0.2
-seaborn <=0.90
 jinja2 >=2.10
 flask_wtf >=0.14
